@@ -74,7 +74,7 @@ Para instalar o CoTaS@Home em seu simulador, basta clonar o repositório dentro 
 
 ```ns3.28/src/```
 
-e rodar novamente o build do ns3 (na raís do ns3)
+e rodar novamente o build do ns3 (na raiz do ns3)
 
 ```./ns3 build```
 
