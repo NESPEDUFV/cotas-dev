@@ -28,7 +28,7 @@ O serviço CoTaS@Home possui algumas dependencias, sendo elas:
 
 Para instalar o ns3, basta seguir os passos do tutorial no link da propria organização [ns3](https://www.nsnam.org/releases/).
 
-A versão utilizada para o desenvolvimento do projeto é <3.42, atualmente estamos desenvolvendo na 3.46
+A versão utilizada para o desenvolvimento do projeto é >3.48, atualmente estamos desenvolvendo na 3.48
 
 ### Jena Fuseki
 
@@ -36,9 +36,15 @@ Para instalar o jena fuseki basta seguir os passos do tutorial no link da propri
 
 No desenvolvimento estamos usando a versão dockerizada do software, para baixar entre no  [repositorio jena-fuseki-docker](https://repo1.maven.org/maven2/org/apache/jena/jena-fuseki-docker/) e selecione a versão desejada.
 
-A versão utilizada para o desenvolvimento do projeto é <5.5.0, atualmente estamos desenvolvendo na 5.5.0.
+A versão utilizada para o desenvolvimento do projeto é >5.5.0, atualmente estamos desenvolvendo na 5.5.0.
 
 Neste repositório também existe os arquivos docker usados para o desenvolvimento, todos eles se encontram no diretório [jena-fuseki](/jena-fuseki/).
+
+> obs: execute os dois comandos a seguir dentro do diretório do docker-compose.yaml
+
+Para biuldar a primeira vez o conteiner, basta executar o comando a seguir na pasta ```cotas-dev/jena-fuseki```
+
+```docker compose build --build-arg JENA_VERSION=5.5.0```
 
 > recomendo a instalação do [docker rootless](https://docs.docker.com/engine/security/rootless/) para usos gerais
 
@@ -54,7 +60,9 @@ Para instalar o CoAP que usamos no projeto basta clonar [este fork](https://gith
 
 ```make install```
 
-onde NS3_HOME é uma variável de ambiente com o caminho até a pasta do ns3
+onde NS3_HOME é uma variável de ambiente com o caminho até a pasta do ns3, para isso configure no bash_aliases do linux, ex:
+
+```export NS3_HOME="/home/username/diretorio/até/ns-3.48"```
 
 ### json e httplib
 
@@ -62,26 +70,30 @@ Ambas bibliotecas são header only, então ao executar o script que transfere os
 
 ### Dados do CoTaS@Home
 
-Para colocar os dados do CoTaS@Home em seu simulador, foi feito um script que copia os arquivos para o diretório da variavel de ambiente NS3_HOME.
+Para instalar o CoTaS@Home em seu simulador, basta clonar o repositório dentro da pasta 'src'
 
-Para que tudo de certo, crie a variável de ambiente na forma.
+```ns3.28/src/```
 
-```NS3_HOME = "/home/username/diretorio/até/ns-3.46"```
+e rodar novamente o build do ns3 (na raís do ns3)
 
-e execute o script <nome_script>.sh
+```./ns3 build```
 
 ## Como executar
 
-Feita todas devidas instalações das dependencias basta executar o conteiner do jena fuseki com as configurações usadas em desenvolvimento:
-
-```docker compose build --build-arg JENA_VERSION=5.5.0```
+Feita todas devidas instalações das dependencias basta executar o conteiner do jena fuseki (dockercompose dentro de ```cotas-dev/jena-fuseki```) com as configurações usadas em desenvolvimento:
 
 depois executar o conteiner com:
 
 ```sudo docker compose up```
 
-> obs: execute esse comando dentro do diretório do docker-compose.yml
+> ATENÇÃO
 
-entrar no diretório do ns3 e executar em seu terminal:
+Dependendo de como você configurou a instalação do seu docker, será necessário alterar as permissões de leitura, escrita e execução da pasta ```cotas-dev/jena-fuseki/databases```. Para isso execute o comando a seguir dentro da pasta ```jena-fuseki```:
+
+```sudo chmod 777 databases```
+
+Feita essa alteração, suba novamente o conteiner
+
+Com o banco entrar no diretório do ns3 e executar em seu terminal:
 
 ```./ns3 run casaInteligente_20.cc```
