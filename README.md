@@ -94,6 +94,6 @@ Dependendo de como você configurou a instalação do seu docker, será necessá
 
 Feita essa alteração, suba novamente o conteiner
 
-Com o banco entrar no diretório do ns3 e executar em seu terminal:
+Com o banco ativo, entre no diretório do ns3 e execute em seu terminal:
 
 ```./ns3 run casaInteligente_20.cc```
